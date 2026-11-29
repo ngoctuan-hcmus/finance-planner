@@ -82,26 +82,26 @@ export function WishlistForm({
 
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <div className="flex items-stretch overflow-hidden rounded-lg border focus-within:border-emerald-600">
+          <div className="flex h-10 items-stretch overflow-hidden rounded-lg border border-[var(--border-color)] focus-within:border-emerald-600">
             <input
               name="cost"
               type="text"
               inputMode="numeric"
-              placeholder="Giá dự kiến (vd: 1.500.000)"
+              placeholder="Giá dự kiến (VD: 1.500.000)"
               value={costDisplay}
               onChange={(e) => setCostDisplay(formatThousands(e.target.value))}
               onKeyDown={handleCostKeyDown}
               className="w-full rounded-none border-0 font-semibold tabular-nums focus:shadow-none"
             />
-            <span className="inline-flex items-center px-2 text-xs font-bold opacity-60 select-none">
-              ₫
+            <span className="inline-flex items-center px-2.5 text-xs font-bold opacity-70 select-none">
+              VNĐ
             </span>
-            <div className="flex flex-col border-l">
+            <div className="flex w-8 flex-col border-l border-[var(--border-color)]">
               <button
                 type="button"
                 onClick={() => stepCost(50_000)}
                 aria-label="Tăng giá"
-                className="rounded-none border-0 px-2 py-0.5 text-[10px] leading-none shadow-none"
+                className="flex flex-1 items-center justify-center rounded-none border-0 p-0 text-[9px] leading-none shadow-none"
               >
                 ▲
               </button>
@@ -109,7 +109,7 @@ export function WishlistForm({
                 type="button"
                 onClick={() => stepCost(-50_000)}
                 aria-label="Giảm giá"
-                className="rounded-none border-0 border-t px-2 py-0.5 text-[10px] leading-none shadow-none"
+                className="flex flex-1 items-center justify-center rounded-none border-0 border-t border-[var(--border-color)] p-0 text-[9px] leading-none shadow-none"
               >
                 ▼
               </button>

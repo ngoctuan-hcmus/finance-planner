@@ -15,7 +15,7 @@ export type TransactionInitial = {
   date: string; // YYYY-MM-DD
 };
 
-// Định dạng chuỗi số thành dạng có dấu chấm hàng nghìn (vd: 1500000 -> 1.500.000)
+// Định dạng chuỗi số thành dạng có dấu chấm hàng nghìn (VD: 1500000 -> 1.500.000)
 function formatThousands(val: string | number | undefined): string {
   if (val === undefined || val === "") return "";
   const digits = String(val).replace(/\D/g, "").replace(/^0+(?=\d)/, "");
@@ -102,14 +102,14 @@ export function TransactionForm({
       </div>
 
       <div>
-        <div className="flex items-stretch overflow-hidden rounded-lg border focus-within:border-emerald-600">
+        <div className="flex h-10 items-stretch overflow-hidden rounded-lg border border-[var(--border-color)] focus-within:border-emerald-600">
           {/* Tự động hiển thị dấu + (Thu nhập) hoặc - (Chi tiêu) */}
           <span
             aria-hidden="true"
-            className={`inline-flex items-center border-r px-3 text-base font-extrabold select-none ${
+            className={`inline-flex items-center justify-center border-r px-3.5 text-base font-extrabold select-none ${
               isIncome
-                ? "border-emerald-200 bg-emerald-50 text-emerald-600 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-400"
-                : "border-red-200 bg-red-50 text-red-600 dark:border-red-800 dark:bg-red-950/50 dark:text-red-400"
+                ? "border-emerald-200 bg-emerald-50 text-emerald-600 dark:border-emerald-800/70 dark:bg-emerald-950/50 dark:text-emerald-400"
+                : "border-red-200 bg-red-50 text-red-600 dark:border-red-800/70 dark:bg-red-950/50 dark:text-red-400"
             }`}
           >
             {isIncome ? "+" : "−"}
@@ -119,7 +119,7 @@ export function TransactionForm({
             name="amount"
             type="text"
             inputMode="numeric"
-            placeholder="Số tiền (vd: 1.500.000)"
+            placeholder="Số tiền (VD: 1.500.000)"
             value={amountDisplay}
             onChange={(e) => setAmountDisplay(formatThousands(e.target.value))}
             onKeyDown={handleAmountKeyDown}
@@ -130,17 +130,17 @@ export function TransactionForm({
             }`}
           />
 
-          <span className="inline-flex items-center px-2.5 text-xs font-bold opacity-60 select-none">
-            ₫
+          <span className="inline-flex items-center px-3 text-xs font-bold opacity-70 select-none">
+            VNĐ
           </span>
 
-          {/* Nút mũi tên Lên / Xuống tăng giảm 10.000 ₫ (chặn số âm) */}
-          <div className="flex flex-col border-l">
+          {/* 2 nút mũi tên Lên / Xuống chia đều 50/50 chiều cao */}
+          <div className="flex w-8 flex-col border-l border-[var(--border-color)]">
             <button
               type="button"
               onClick={() => stepAmount(10_000)}
               aria-label="Tăng số tiền"
-              className="rounded-none border-0 px-2 py-0.5 text-[10px] leading-none shadow-none"
+              className="flex flex-1 items-center justify-center rounded-none border-0 p-0 text-[9px] leading-none shadow-none"
             >
               ▲
             </button>
@@ -148,7 +148,7 @@ export function TransactionForm({
               type="button"
               onClick={() => stepAmount(-10_000)}
               aria-label="Giảm số tiền"
-              className="rounded-none border-0 border-t px-2 py-0.5 text-[10px] leading-none shadow-none"
+              className="flex flex-1 items-center justify-center rounded-none border-0 border-t border-[var(--border-color)] p-0 text-[9px] leading-none shadow-none"
             >
               ▼
             </button>

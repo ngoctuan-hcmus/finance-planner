@@ -105,7 +105,7 @@ export function UserProfileBadge({
         <div
           role="dialog"
           aria-label="Thông tin cá nhân"
-          className="absolute right-0 z-50 mt-2 w-72 rounded-xl border p-4 shadow-lg"
+          className="absolute right-0 z-50 mt-2 w-80 rounded-xl border p-4 shadow-lg"
         >
           <div className="flex items-center gap-3 border-b pb-3">
             <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold text-white">
@@ -117,21 +117,31 @@ export function UserProfileBadge({
             </div>
           </div>
 
-          <dl className="mt-3 grid gap-2 text-xs">
-            <div className="flex justify-between gap-2">
-              <dt className="opacity-70">Tên tài khoản:</dt>
+          <dl className="mt-3 grid gap-2.5 text-xs">
+            <div className="flex justify-between gap-3">
+              <dt className="shrink-0 whitespace-nowrap opacity-70">
+                Tên tài khoản:
+              </dt>
               <dd className="font-semibold text-right">{name}</dd>
             </div>
-            <div className="flex justify-between gap-2">
-              <dt className="opacity-70">Email:</dt>
+            <div className="flex justify-between gap-3">
+              <dt className="shrink-0 whitespace-nowrap opacity-70">Email:</dt>
               <dd className="font-semibold text-right break-all">{email}</dd>
             </div>
-            <div className="flex justify-between gap-2">
-              <dt className="opacity-70">Nơi học tập/làm việc:</dt>
-              <dd className="font-semibold text-right">University of Science,VNU-HCM</dd>
+            <div className="flex justify-between gap-3">
+              <dt className="shrink-0 whitespace-nowrap opacity-70">
+                Nơi học tập/làm việc:
+              </dt>
+              <dd className="font-semibold text-right">
+                University of Science,
+                <br />
+                VNU-HCM
+              </dd>
             </div>
-            <div className="flex justify-between gap-2">
-              <dt className="opacity-70">Trạng thái:</dt>
+            <div className="flex justify-between gap-3">
+              <dt className="shrink-0 whitespace-nowrap opacity-70">
+                Trạng thái:
+              </dt>
               <dd className="font-semibold text-emerald-600 dark:text-emerald-400">
                 ● Đang đăng nhập
               </dd>

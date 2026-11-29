@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/dal";
-import { SignOutButton, UserProfileBadge } from "@/components/sign-out-button";
+import {
+  NavLinks,
+  SignOutButton,
+  UserProfileBadge,
+} from "@/components/sign-out-button";
 import { ThemeToggle } from "@/components/theme-provider";
 
 // Server Component: đọc session để biết đã đăng nhập hay chưa
@@ -30,17 +34,7 @@ export async function SiteHeader() {
       </Link>
       {user ? (
         <>
-          <nav className="flex items-center gap-2 text-sm font-medium">
-            <Link href="/dashboard" className="rounded-lg border px-3 py-1.5">
-              Dashboard
-            </Link>
-            <Link href="/transactions" className="rounded-lg border px-3 py-1.5">
-              Giao dịch
-            </Link>
-            <Link href="/wishlist" className="rounded-lg border px-3 py-1.5">
-              Wishlist
-            </Link>
-          </nav>
+          <NavLinks />
           <div className="ml-auto flex flex-wrap items-center gap-2.5">
             <UserProfileBadge name={user.name} email={user.email} />
             <ThemeToggle />

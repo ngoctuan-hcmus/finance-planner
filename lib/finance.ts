@@ -34,6 +34,24 @@ export const PRIORITY_LABELS: Record<Priority, string> = {
   HIGH: "Cao",
 };
 
+// Bảng class màu Badge tương phản cao (Sáng & Tối) cho 8 danh mục và 3 mức ưu tiên
+export const CATEGORY_BADGES: Record<Category, string> = {
+  FOOD: "badge-amber",
+  TRANSPORT: "badge-sky",
+  ENTERTAINMENT: "badge-indigo",
+  SHOPPING: "badge-rose",
+  BILLS: "badge-teal",
+  SALARY: "badge-emerald",
+  INVESTMENT: "badge-emerald",
+  OTHER: "badge-slate",
+};
+
+export const PRIORITY_BADGES: Record<Priority, string> = {
+  HIGH: "badge-rose",
+  MEDIUM: "badge-amber",
+  LOW: "badge-slate",
+};
+
 // Chuyển Date sang chuỗi YYYY-MM-DD cho ô <input type="date" />
 export function toDateInput(d: Date): string {
   return d.toISOString().slice(0, 10);

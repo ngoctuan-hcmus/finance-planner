@@ -1,7 +1,12 @@
 "use client";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
-import { formatVND, PRIORITY_LABELS, wishlistProgress } from "@/lib/finance";
+import {
+  formatVND,
+  PRIORITY_BADGES,
+  PRIORITY_LABELS,
+  wishlistProgress,
+} from "@/lib/finance";
 import { deleteWishlistItem } from "./actions";
 import { WishlistForm, type WishlistInitial } from "./wishlist-form";
 
@@ -34,20 +39,32 @@ export function WishlistItemCard({
   const progress = wishlistProgress(balance, item.cost);
 
   return (
-    <li className="grid gap-2 rounded border p-4">
-      <div className="flex items-center justify-between gap-2">
-        <div>
-          <p className="font-semibold">{item.name}</p>
-          <p className="text-xs opacity-70">
-            Giá: {formatVND(item.cost)} · Ưu tiên: {PRIORITY_LABELS[item.priority]}
-          </p>
+    <li className="grid gap-2.5 rounded-xl border p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="grid gap-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="font-semibold">{item.name}</p>
+            {progress >= 100 && (
+              <span className="badge-emerald inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold">
+                ✓ Đủ số dư
+              </span>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span
+              className={`${PRIORITY_BADGES[item.priority]} inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold`}
+            >
+              Ưu tiên: {PRIORITY_LABELS[item.priority]}
+            </span>
+            <span className="opacity-80">Giá: {formatVND(item.cost)}</span>
+          </div>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-sm font-bold">{progress}%</span>
+          <span className="text-sm font-bold tabular-nums">{progress}%</span>
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="px-2 py-1 text-xs"
+            className="px-2.5 py-1 text-xs"
           >
             Sửa
           </button>
@@ -55,7 +72,7 @@ export function WishlistItemCard({
             type="button"
             disabled={pending}
             onClick={handleDelete}
-            className="px-2 py-1 text-xs text-red-600 disabled:opacity-50"
+            className="px-2.5 py-1 text-xs text-red-600 dark:text-red-400 disabled:opacity-50"
           >
             {pending ? "..." : "Xoá"}
           </button>
@@ -72,7 +89,7 @@ export function WishlistItemCard({
         className="h-3 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800"
       >
         <div
-          className="h-full bg-green-600 transition-all"
+          className="h-full bg-emerald-600 transition-all"
           style={{ width: `${progress}%` }}
         />
       </div>

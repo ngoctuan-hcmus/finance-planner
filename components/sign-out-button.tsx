@@ -1,8 +1,44 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+
+const NAV_ITEMS = [
+  { href: "/dashboard", label: "Dashboard" },
+  { href: "/transactions", label: "Giao dịch" },
+  { href: "/wishlist", label: "Wishlist" },
+] as const;
+
+export function NavLinks() {
+  const pathname = usePathname();
+  return (
+    <nav className="flex items-center gap-2 text-sm font-medium">
+      {NAV_ITEMS.map((item) => {
+        const active = pathname.startsWith(item.href);
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={active ? "page" : undefined}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 ${
+              active ? "nav-tab-active" : ""
+            }`}
+          >
+            {active && (
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-current"
+              />
+            )}
+            <span>{item.label}</span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
 
 function getInitials(name: string) {
   const parts = name.trim().split(/\s+/);
@@ -91,8 +127,8 @@ export function UserProfileBadge({
               <dd className="font-semibold text-right break-all">{email}</dd>
             </div>
             <div className="flex justify-between gap-2">
-              <dt className="opacity-70">Đơn vị:</dt>
-              <dd className="font-semibold text-right">University of Science - VNUHCM</dd>
+              <dt className="opacity-70">Đồ án môn:</dt>
+              <dd className="font-semibold text-right">PHY10615</dd>
             </div>
             <div className="flex justify-between gap-2">
               <dt className="opacity-70">Trạng thái:</dt>
